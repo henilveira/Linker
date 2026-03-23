@@ -1,0 +1,10 @@
+go 1.22.0
+
+use (
+	./pkg
+	./services/bracelet-service
+	./services/connection-service
+	./services/event-service
+	./services/notification-service
+	./services/user-service
+)

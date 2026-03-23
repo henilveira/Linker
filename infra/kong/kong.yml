@@ -1,0 +1,85 @@
+_format_version: "3.0"
+
+services:
+  # ── User Service ──────────────────────────────
+  - name: user-service
+    url: http://user-service:3001
+    routes:
+      - name: user-service-auth
+        paths:
+          - /api/v1/auth
+        strip_path: false
+      - name: user-service-users
+        paths:
+          - /api/v1/users
+        strip_path: false
+
+  # ── Event Service ─────────────────────────────
+  - name: event-service
+    url: http://event-service:3002
+    routes:
+      - name: event-service-events
+        paths:
+          - /api/v1/events
+        strip_path: false
+
+  # ── Bracelet Service ──────────────────────────
+  - name: bracelet-service
+    url: http://bracelet-service:3003
+    routes:
+      - name: bracelet-service-bracelets
+        paths:
+          - /api/v1/bracelets
+        strip_path: false
+      - name: bracelet-service-nfc
+        paths:
+          - /api/v1/nfc
+        strip_path: false
+        plugins:
+          - name: rate-limiting
+            config:
+              second: 10
+              policy: local
+
+  # ── Connection Service ────────────────────────
+  - name: connection-service
+    url: http://connection-service:3004
+    routes:
+      - name: connection-service-connections
+        paths:
+          - /api/v1/connections
+        strip_path: false
+
+  # ── Notification Service ──────────────────────
+  - name: notification-service
+    url: http://notification-service:3005
+    routes:
+      - name: notification-service-devices
+        paths:
+          - /api/v1/devices
+        strip_path: false
+
+plugins:
+  - name: rate-limiting
+    config:
+      minute: 100
+      policy: local
+
+  - name: cors
+    config:
+      origins:
+        - "*"
+      methods:
+        - GET
+        - POST
+        - PATCH
+        - PUT
+        - DELETE
+        - OPTIONS
+      headers:
+        - Authorization
+        - Content-Type
+      exposed_headers:
+        - X-Auth-Token
+      credentials: false
+      max_age: 3600

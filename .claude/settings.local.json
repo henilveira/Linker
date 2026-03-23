@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git add:*)",
+      "Bash(git commit -m \"Design complete: Linker networking app with 10 screens in Portuguese:*)",
+      "Bash(flutter --version)",
+      "Bash(dart --version)",
+      "Read(//Users/henilveira/flutter/bin/**)",
+      "Read(//opt/homebrew/bin/**)",
+      "Read(//usr/local/bin/**)",
+      "Bash(brew install:*)",
+      "Bash(flutter create:*)",
+      "Bash(flutter analyze:*)",
+      "Bash(flutter pub:*)",
+      "Bash(unzip -l inter.zip)",
+      "Bash(unzip -l /Users/henilveira/Documents/Linker/apps/mobile/assets/fonts/inter.zip)",
+      "Bash(unzip -qoj inter.zip \"extras/ttf/Inter-Regular.ttf\" \"extras/ttf/Inter-Medium.ttf\" \"extras/ttf/Inter-SemiBold.ttf\" \"extras/ttf/Inter-Bold.ttf\")",
+      "Bash(ls -la *.ttf)",
+      "Bash(flutter test:*)",
+      "Bash(flutter build:*)",
+      "Bash(ls /Users/henilveira/Documents/Linker/pkg/*/)",
+      "Bash(go mod:*)",
+      "Read(//usr/local/go/bin/**)",
+      "Read(//Users/henilveira/go/bin/**)",
+      "Read(//usr/local/**)",
+      "Bash(find /Users/henilveira/Documents/Linker/services/ -type f -name *.go)",
+      "Bash(find /Users/henilveira/Documents/Linker/services/event-service -type f -name *.go)",
+      "Bash(ls /usr/local/bin/go*)",
+      "Bash(go version:*)",
+      "Bash(go build:*)",
+      "Bash(go work:*)",
+      "Bash(for svc:*)",
+      "Bash(do)",
+      "Bash(echo \"=== $svc ===\")",
+      "Read(//Users/henilveira/Documents/Linker/services/$svc/**)",
+      "Bash(done)"
+    ]
+  }
+}
